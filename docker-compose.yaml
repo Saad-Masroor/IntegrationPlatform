@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: integration
+      POSTGRES_PASSWORD: integration_dev
+      POSTGRES_DB: integration_platform
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    environment:
+      RABBITMQ_DEFAULT_USER: integration
+      RABBITMQ_DEFAULT_PASS: integration_dev
+    ports: ["5672:5672", "15672:15672"]
+
+volumes:
+  pgdata:

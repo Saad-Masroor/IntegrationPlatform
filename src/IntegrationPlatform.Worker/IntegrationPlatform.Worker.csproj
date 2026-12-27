@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>dotnet-IntegrationPlatform.Worker-ecf962ca-a6e9-4dc4-8a7f-0fed25c9b0fd</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.14" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\IntegrationPlatform.Application\IntegrationPlatform.Application.csproj" />
+    <ProjectReference Include="..\IntegrationPlatform.Infrastructure\IntegrationPlatform.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
