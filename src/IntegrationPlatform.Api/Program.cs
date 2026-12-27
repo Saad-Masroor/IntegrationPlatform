@@ -1,10 +1,11 @@
 using IntegrationPlatform.Api.Data;
 using IntegrationPlatform.Application.Abstractions;
 using IntegrationPlatform.Application.System;
+using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using System.Text.Json;
 using Npgsql;
+using System.Text.Json;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
@@ -28,6 +29,14 @@ app.MapGet("api/status", async(
 {
     var result = await handler.HandleAsync(new GetSystemStatusQuery(), ct);
     return Results.Ok(result);
+});
+
+app.MapPost("/api/auth/login", ([FromBody] LoginRequest req) =>
+{
+    if (req.Username == "admin" && req.Password == "admin123")
+        return Results.Ok(new { token = "dev-token-" + Guid.NewGuid(), username = req.Username });
+
+    return Results.Unauthorized();
 });
 
 app.MapPost("/api/events", async ([FromBody] EventRequest req, AppDbContext db) => {
@@ -56,3 +65,4 @@ app.MapPost("/api/events", async ([FromBody] EventRequest req, AppDbContext db) 
 app.Run();
 
 public record EventRequest(string EventId, string Type, JsonElement Payload);
+public record LoginRequest(string Username, string Password);
