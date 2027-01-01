@@ -1,0 +1,11 @@
+### Missing payload
+POST http://localhost:5131/api/events
+Content-Type: application/json
+
+{ "eventId": "evt-100", "type": "order.placed" }
+
+### Empty eventId (send twice)
+POST http://localhost:5131/api/events
+Content-Type: application/json
+
+{ "eventId": "", "type": "order.placed", "payload": { "orderId": 1 } }

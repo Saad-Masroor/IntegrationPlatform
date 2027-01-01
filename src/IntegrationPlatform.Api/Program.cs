@@ -40,6 +40,20 @@ app.MapPost("/api/auth/login", ([FromBody] LoginRequest req) =>
 });
 
 app.MapPost("/api/events", async ([FromBody] EventRequest req, AppDbContext db) => {
+    var errors = new Dictionary<string, string[]>();
+
+    if (string.IsNullOrWhiteSpace(req.EventId))
+        errors["eventId"] = ["eventId is required."];
+
+    if (string.IsNullOrWhiteSpace(req.Type))
+        errors["type"] = ["type is required."];
+
+    if (req.Payload.ValueKind != JsonValueKind.Object)
+        errors["payload"] = ["payload must be a JSON object."];
+
+    if (errors.Count > 0)
+        return Results.ValidationProblem(errors);
+
     var evt = new IntegrationEvent
     {
         Id = Guid.NewGuid(),
